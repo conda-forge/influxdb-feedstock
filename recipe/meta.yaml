@@ -1,34 +1,40 @@
 {% set name = "influxdb" %}
-{% set version = "5.3.1" %}
+{% set version = "5.3.2" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 46f85e7b04ee4b3dee894672be6a295c94709003a7ddea8820deec2ac4d8b27a
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 58c647f6043712dd86e9aee12eb4ccfbbb5415467bc9910a48aa8c74c1108970
 
 build:
   noarch: python
   number: 0
-  script: {{ PYTHON }} setup.py install --single-version-externally-managed --record=record.txt
+  script: {{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python
+    - python {{ python_min }}
     - pip
+    - setuptools
   run:
     - msgpack-python
     - requests >=2.17.0
     - six >=1.10.0
-    - python
+    - python >={{ python_min }}
     - python-dateutil >=2.6.0
     - pytz
 
 test:
   imports:
     - influxdb
+  requires:
+    - pip
+    - python {{ python_min }}
+  commands:
+    - pip check
 
 about:
   home: https://github.com/influxdata/influxdb-python
@@ -40,8 +46,8 @@ about:
     InfluxDB-Python is a client for interacting with InfluxDB. InfluxDB is an 
     open-source distributed time series database, find more about InfluxDB at 
     https://docs.influxdata.com/influxdb/latest
-  doc_url: http://simplejson.readthedocs.io/
-  dev_url: https://github.com/simplejson/simplejson
+  doc_url: https://influxdb-python.readthedocs.io/
+  dev_url: https://github.com/influxdata/influxdb-python
 
 extra:
   recipe-maintainers:
